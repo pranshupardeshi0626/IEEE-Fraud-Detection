@@ -1,5 +1,6 @@
 # 🛡️ FraudSentinel AI — Real-Time Payment Fraud Triage & Cost-Optimization Engine
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/)
 [![CI](https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection/actions/workflows/ci.yml/badge.svg)](https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection/actions)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![LightGBM](https://img.shields.io/badge/Model-LightGBM%20%2B%20Isotonic%20Calibration-00D4FF)](https://lightgbm.readthedocs.io/)
@@ -9,6 +10,8 @@
 
 > **An end-to-end card-not-present (CNP) payment fraud decisioning platform built for fintech risk teams.**  
 > Combines leakage-free temporal validation, calibrated **LightGBM** risk scoring, **financial cost-matrix threshold optimization**, **TreeSHAP reason codes**, and an interactive **Streamlit** operations console (`FraudSentinel AI`).
+
+🔗 **Live Interactive App:** **[FraudSentinel AI | IEEE-CIS Production Engine (Streamlit Cloud)](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/)**
 
 ---
 
@@ -196,6 +199,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Launch the Interactive Fintech Console (`FraudSentinel AI`)
+Try the hosted app directly at **[ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/)**, or run locally:
 ```bash
 streamlit run app.py
 ```
