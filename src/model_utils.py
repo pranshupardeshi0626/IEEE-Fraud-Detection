@@ -54,13 +54,16 @@ def load_model_artifacts() -> Tuple[Any, Optional[Any], Optional[Dict[str, Any]]
         except Exception as e:
             st.warning(f"Error loading saved model ({e}). Initializing backup model.")
 
-    # Fallback demo LightGBM model
+    # Fallback demo LightGBM model (used when serialized artifacts are absent, e.g. fresh cloud clones)
     from src.data_loader import generate_synthetic_data
     tx_syn, id_syn = generate_synthetic_data(n_samples=1200)
     merged = tx_syn.merge(id_syn, on="TransactionID", how="left")
     X = prepare_inference_features(merged)
-    num_cols = X.select_dtypes(include=[np.number]).columns.tolist()
-    X_clean = X[num_cols].fillna(0)
+    num_cols = [
+        c for c in X.select_dtypes(include=[np.number]).columns
+        if c not in ("isFraud", "TransactionID")
+    ]
+    X_clean = X[num_cols]
     y = merged["isFraud"].values
 
     clf = lgb.LGBMClassifier(n_estimators=50, num_leaves=15, random_state=42, verbose=-1)
