@@ -5,7 +5,7 @@ Thank you for your interest in improving **FraudSentinel AI**! Contributions aro
 ## Local Development Setup
 
 ```bash
-git clone https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection.git
+git clone https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection.git
 cd IEEE-Fraud_Detection
 pip install -r requirements.txt
 ```

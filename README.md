@@ -4,14 +4,14 @@
 ### Real-Time Payment Fraud Triage, Cost-Matrix Optimization & TreeSHAP Explainability
 
 [![Live App](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/)
-[![CI](https://img.shields.io/github/actions/workflow/status/pranshupardeshi0626/IEEE-Fraud_Detection/ci.yml?style=for-the-badge&label=CI&logo=github)](https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/pranshupardeshi0626/IEEE-Fraud-Detection/ci.yml?style=for-the-badge&label=CI&logo=github)](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/actions)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Tests](https://img.shields.io/badge/Pytest-56%20Passing-2EA44F?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 [![Docker](https://img.shields.io/badge/Docker-Cloud%20Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
-[![GitHub Stars](https://img.shields.io/github/stars/pranshupardeshi0626/IEEE-Fraud_Detection?style=social)](https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/pranshupardeshi0626/IEEE-Fraud_Detection?style=social)](https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection/network/members)
+[![GitHub Stars](https://img.shields.io/github/stars/pranshupardeshi0626/IEEE-Fraud-Detection?style=social)](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/pranshupardeshi0626/IEEE-Fraud-Detection?style=social)](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/network/members)
 
 **An end-to-end card-not-present (CNP) payment fraud decisioning engine built around real fintech risk constraints—not Kaggle leaderboard hacks.**
 
@@ -221,7 +221,7 @@ IEEE-Fraud_Detection/
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection.git
+git clone https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection.git
 cd IEEE-Fraud_Detection
 pip install -r requirements.txt
 ```
@@ -264,6 +264,6 @@ docker run -p 8080:8080 -e PORT=8080 --name fraudsentinel fraudsentinel-ai
 
 ### ⭐ If you found this project useful for fintech ML, fraud modeling, or risk engineering, please give it a star!
 
-Built by **[Pranshu Pardeshi](https://github.com/pranshupardeshi0626)** · [Live App](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/) · [Report a Bug](https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection/issues/new?template=bug_report.md) · [Request a Feature](https://github.com/pranshupardeshi0626/IEEE-Fraud_Detection/issues/new?template=feature_request.md)
+Built by **[Pranshu Pardeshi](https://github.com/pranshupardeshi0626)** · [Live App](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/) · [Report a Bug](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/issues/new?template=bug_report.md) · [Request a Feature](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/issues/new?template=feature_request.md)
 
 </div>
