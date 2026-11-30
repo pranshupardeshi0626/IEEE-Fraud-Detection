@@ -1,17 +1,46 @@
-__pycache__
-*.pyc
-*.pyo
-*.pyd
-.pytest_cache
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Test & dev artifacts
+.pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
-data/raw/
-data/interim/
-data/processed/
-.git
+tests/
+notebooks/
+notebooks_backup/
+scratch/
+
+# Git, IDE, OS & documentation assets
+.git/
 .gitignore
 .github/
-notebooks/
-tests/
-scratch/
-*.egg-info/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+assets/
+README.md
+Dockerfile
+.dockerignore
+
+# Secrets & local logs
+.env
+.env.*
+*.log
+
+# Large raw/processed datasets & generated outputs (mount at runtime if needed)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+*.parquet
+reports/figures/*
+!reports/figures/.gitkeep
+scores.csv
