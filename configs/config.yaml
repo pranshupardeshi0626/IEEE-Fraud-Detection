@@ -1,0 +1,108 @@
+# IEEE-CIS Fraud Detection Pipeline Configuration
+
+project:
+  name: fraud-triage
+  target: isFraud
+  id_col: TransactionID
+  time_col: TransactionDT
+  random_state: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  models: models
+  figures: reports/figures
+
+# Chronological split: earliest 70% = train, middle 15% = validation, final 15% = test
+split:
+  train_frac: 0.70
+  valid_frac: 0.15
+
+# Review capacity: operational constraint of human review team (top 1% risk queue)
+review:
+  capacity: 0.01
+  extra_budgets: [0.05]
+  cost_scan: [0.002, 0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.10]
+
+# Business financial cost assumptions (illustrative bank parameters)
+costs:
+  review_cost_per_alert: 5.0       # Manual investigator labor cost per alert ($)
+  false_decline_cost: 10.0         # Friction and customer churn penalty for false alarm ($)
+  fraud_cost_multiplier: 1.0       # Uncaught fraud financial loss multiplier
+
+runtime:
+  fast: false                      # Set true (or FRAUD_FAST=1) for rapid smoke runs
+
+# Feature Engineering Settings
+features:
+  # Composite card-holder profile proxy key
+  entity_key: [card1, card2, card3, card5, addr1]
+
+  # Email domain clustering
+  provider_groups:
+    google: [gmail.com, googlemail.com]
+    microsoft: [hotmail.*, outlook.*, live.*, msn.com]
+    yahoo: [yahoo.*, ymail.com, rocketmail.com]
+    apple: [icloud.com, me.com, mac.com]
+    aol: [aol.com, aim.com]
+    anonymous: [anonymous.com]
+
+  # Device user-agent regex rules
+  device_rules:
+    - {family: samsung, startswith: [sm-, gt-, samsung], contains: [samsung]}
+    - {family: apple, startswith: [ios device, macos], contains: []}
+    - {family: windows, startswith: [windows], contains: []}
+    - {family: huawei, startswith: [huawei, hi6], contains: [huawei]}
+    - {family: lg, startswith: [lg-, lg ], contains: []}
+    - {family: motorola, startswith: [moto], contains: []}
+
+  # Vesta V-feature availability group sampling
+  v_selection:
+    per_group: 1
+    sample_rows: 100000
+
+# Model Architecture and Tuning Parameters
+models:
+  lgbm:
+    default:
+      n_estimators: 300
+      learning_rate: 0.05
+      num_leaves: 63
+      subsample: 0.8
+      subsample_freq: 1
+      colsample_bytree: 0.7
+      min_child_samples: 20
+      importance_type: gain
+    fast:
+      n_estimators: 100
+    class_weight_test:
+      scale_pos_weight: 5
+
+  random_forest:
+    default:
+      n_estimators: 200
+      max_samples: 0.2
+      min_samples_leaf: 20
+    fast:
+      n_estimators: 100
+
+  tuning:
+    scoring: average_precision
+    n_splits: 3
+    default:
+      n_iter: 12
+      tune_rows: 200000
+    fast:
+      n_iter: 3
+      tune_rows: 60000
+    search_space:
+      num_leaves: [31, 63, 127]
+      learning_rate: [0.02, 0.05, 0.1]
+      n_estimators: [200, 400, 600]
+      min_child_samples: [20, 50, 100]
+      colsample_bytree: [0.5, 0.7, 0.9]
+      reg_lambda: [0, 1, 5]
+    fast_search_space:
+      n_estimators: [100, 200]
+      num_leaves: [15, 31]

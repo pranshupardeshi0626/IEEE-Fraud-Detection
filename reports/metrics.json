@@ -1,0 +1,172 @@
+{
+  "validation": {
+    "logistic": {
+      "pr_auc": 0.7631,
+      "roc_auc": 0.9624,
+      "precision@1%": 1.0,
+      "recall@1%": 0.2,
+      "dollars@1%": 0.1041,
+      "precision@5%": 0.6364,
+      "recall@5%": 0.7,
+      "dollars@5%": 0.7052
+    },
+    "lightgbm": {
+      "pr_auc": 0.8531,
+      "roc_auc": 0.9872,
+      "precision@1%": 1.0,
+      "recall@1%": 0.2,
+      "dollars@1%": 0.179,
+      "precision@5%": 0.6364,
+      "recall@5%": 0.7,
+      "dollars@5%": 0.7655
+    },
+    "lightgbm_tuned": {
+      "pr_auc": 0.8633,
+      "roc_auc": 0.9871,
+      "precision@1%": 1.0,
+      "recall@1%": 0.2,
+      "dollars@1%": 0.1616,
+      "precision@5%": 0.6818,
+      "recall@5%": 0.75,
+      "dollars@5%": 0.7732
+    }
+  },
+  "test": {
+    "pr_auc": 0.8481,
+    "roc_auc": 0.9636,
+    "precision@1%": 1.0,
+    "recall@1%": 0.1818,
+    "dollars@1%": 0.1837,
+    "precision@5%": 0.7727,
+    "recall@5%": 0.7727,
+    "dollars@5%": 0.697
+  },
+  "by_period": {
+    "1": {
+      "rows": 150,
+      "fraud_rate": 0.0867,
+      "pr_auc": 0.8496,
+      "roc_auc": 0.9489,
+      "precision@1%": 1.0,
+      "recall@1%": 0.1538,
+      "dollars@1%": 0.1103,
+      "precision@5%": 1.0,
+      "recall@5%": 0.6154,
+      "dollars@5%": 0.6505
+    },
+    "2": {
+      "rows": 150,
+      "fraud_rate": 0.0333,
+      "pr_auc": 0.9667,
+      "roc_auc": 0.9986,
+      "precision@1%": 1.0,
+      "recall@1%": 0.4,
+      "dollars@1%": 0.4517,
+      "precision@5%": 0.625,
+      "recall@5%": 1.0,
+      "dollars@5%": 1.0
+    },
+    "3": {
+      "rows": 150,
+      "fraud_rate": 0.0267,
+      "pr_auc": 0.7917,
+      "roc_auc": 0.9658,
+      "precision@1%": 1.0,
+      "recall@1%": 0.5,
+      "dollars@1%": 0.4586,
+      "precision@5%": 0.375,
+      "recall@5%": 0.75,
+      "dollars@5%": 0.6224
+    }
+  },
+  "cost_curve": [
+    {
+      "budget": 0.002,
+      "reviewed": 1,
+      "frauds_caught": 1,
+      "review_cost": 5.0,
+      "friction_cost": 0.0,
+      "missed_fraud_cost": 2095.240019798279,
+      "total_cost": 2100.240019798279,
+      "no_model_cost": 2366.8600149154663,
+      "savings": 266.6199951171875
+    },
+    {
+      "budget": 0.005,
+      "reviewed": 2,
+      "frauds_caught": 2,
+      "review_cost": 10.0,
+      "friction_cost": 0.0,
+      "missed_fraud_cost": 2057.3800191879272,
+      "total_cost": 2067.3800191879272,
+      "no_model_cost": 2366.8600149154663,
+      "savings": 299.47999572753906
+    },
+    {
+      "budget": 0.01,
+      "reviewed": 4,
+      "frauds_caught": 4,
+      "review_cost": 20.0,
+      "friction_cost": 0.0,
+      "missed_fraud_cost": 1931.9700155258179,
+      "total_cost": 1951.9700155258179,
+      "no_model_cost": 2366.8600149154663,
+      "savings": 414.88999938964844
+    },
+    {
+      "budget": 0.02,
+      "reviewed": 9,
+      "frauds_caught": 9,
+      "review_cost": 45.0,
+      "friction_cost": 0.0,
+      "missed_fraud_cost": 1321.9400053024292,
+      "total_cost": 1366.9400053024292,
+      "no_model_cost": 2366.8600149154663,
+      "savings": 999.9200096130371
+    },
+    {
+      "budget": 0.03,
+      "reviewed": 14,
+      "frauds_caught": 14,
+      "review_cost": 70.0,
+      "friction_cost": 0.0,
+      "missed_fraud_cost": 872.149998664856,
+      "total_cost": 942.149998664856,
+      "no_model_cost": 2366.8600149154663,
+      "savings": 1424.7100162506104
+    },
+    {
+      "budget": 0.05,
+      "reviewed": 22,
+      "frauds_caught": 17,
+      "review_cost": 110.0,
+      "friction_cost": 50.0,
+      "missed_fraud_cost": 717.1899995803833,
+      "total_cost": 877.1899995803833,
+      "no_model_cost": 2366.8600149154663,
+      "savings": 1489.670015335083
+    },
+    {
+      "budget": 0.075,
+      "reviewed": 34,
+      "frauds_caught": 18,
+      "review_cost": 170.0,
+      "friction_cost": 160.0,
+      "missed_fraud_cost": 496.11999225616455,
+      "total_cost": 826.1199922561646,
+      "no_model_cost": 2366.8600149154663,
+      "savings": 1540.7400226593018
+    },
+    {
+      "budget": 0.1,
+      "reviewed": 45,
+      "frauds_caught": 19,
+      "review_cost": 225.0,
+      "friction_cost": 260.0,
+      "missed_fraud_cost": 386.44999408721924,
+      "total_cost": 871.4499940872192,
+      "no_model_cost": 2366.8600149154663,
+      "savings": 1495.410020828247
+    }
+  ]
+}

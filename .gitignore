@@ -1,0 +1,28 @@
+# environments and caches
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# data is never committed (keep the folder markers)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+*.parquet
+
+# trained models (the model card is kept)
+models/*
+!models/.gitkeep
+!models/model_card.md
+
+# generated figures and local backups
+reports/figures/*
+!reports/figures/.gitkeep
+notebooks_backup/
+
+# secrets
+.env
