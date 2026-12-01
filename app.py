@@ -24,7 +24,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom Fintech Dark Aesthetic CSS
+# Custom Dark Theme Aesthetic CSS
 CUSTOM_CSS = """
 <style>
     /* Global Page Styling */

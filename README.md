@@ -14,7 +14,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/pranshupardeshi0626/IEEE-Fraud-Detection?style=social)](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/pranshupardeshi0626/IEEE-Fraud-Detection?style=social)](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/network/members)
 
-**An end-to-end card-not-present (CNP) payment fraud decisioning engine built around real fintech risk constraints—not Kaggle leaderboard hacks.**
+**An end-to-end card-not-present (CNP) payment fraud decisioning engine built around real payment-risk constraints—not Kaggle leaderboard hacks.**
 
 [🚀 Launch Live App](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/) · [📊 Benchmarks](#-model-benchmarks--verification) · [🏗️ Architecture](#️-system-architecture--pipeline) · [🖥️ Screenshots](#️-product-showcase) · [⚡ Quickstart](#-quickstart)
 
@@ -32,7 +32,7 @@
 
 ## ⚡ Key Outcomes at a Glance
 
-| Metric / Capability | Result | Fintech Business Impact |
+| Metric / Capability | Result | Business & Risk Impact |
 |---|---|---|
 | **Holdout ROC-AUC / PR-AUC** | **0.894** / **0.438** | Strong out-of-time separation on 590,540 CNP transactions (3.499% base fraud rate) |
 | **Precision@1% Review Queue** | **68.2%** (vs. 3.5% random) | 2 of every 3 alerts inspected by human fraud analysts are confirmed fraud |
@@ -43,7 +43,7 @@
 
 ---
 
-## 💡 Why This Repo Stands Out (Production Fintech vs. Typical Kaggle Notebooks)
+## 💡 Why This Repo Stands Out (Production Payment Risk vs. Typical Kaggle Notebooks)
 
 Most public IEEE-CIS repositories stop at a single notebook using random K-fold splits and `0.50` probability thresholds. **FraudSentinel AI** is engineered as a deployable risk system:
 
@@ -54,7 +54,7 @@ Most public IEEE-CIS repositories stop at a single notebook using random K-fold 
 | **Operational Capacity** | Ignores analyst review limits | **Capacity-Constrained Evaluation** (`Precision@1%`, `Recall@1%`, `Dollars@1%`) |
 | **Probability Output** | Raw uncalibrated tree margins | **Isotonic Regression Calibrator** for dollar-accurate expected loss |
 | **Explainability** | Global feature importance plot only | **Real-Time Local TreeSHAP** + humanized analyst reason codes |
-| **Delivery** | `.ipynb` script only | **4-View Fintech Console**, **SQL Analytics & Feature Layer**, **Batch CLI**, **Docker**, **CI**, & **59 Tests** |
+| **Delivery** | `.ipynb` script only | **4-View Risk Operations Console**, **SQL Analytics & Feature Layer**, **Batch CLI**, **Docker**, **CI**, & **59 Tests** |
 
 ---
 
@@ -185,7 +185,7 @@ IEEE-Fraud-Detection/
 ├── pytest.ini                     # Pytest configuration
 ├── LICENSE                        # MIT License
 ├── CONTRIBUTING.md                # Contribution guidelines
-├── .streamlit/config.toml         # Dark fintech UI theme configuration
+├── .streamlit/config.toml         # Dark UI theme configuration
 ├── .github/
 │   ├── ISSUE_TEMPLATE/            # Bug report & feature request templates
 │   └── workflows/ci.yml           # Automated syntax + 56-test pytest CI workflow
@@ -237,7 +237,7 @@ cd IEEE-Fraud-Detection
 pip install -r requirements.txt
 ```
 
-### 2. Launch the Fintech Console (`FraudSentinel AI`)
+### 2. Launch the Risk Operations Console (`FraudSentinel AI`)
 Try the hosted app at **[ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/)**, or run locally:
 ```bash
 streamlit run app.py
@@ -298,7 +298,7 @@ docker run -p 8080:8080 -e PORT=8080 --name fraudsentinel fraudsentinel-ai
 
 <div align="center">
 
-### ⭐ If you found this project useful for fintech ML, fraud modeling, or risk engineering, please give it a star!
+### ⭐ If you found this project useful for fraud modeling, payment risk, or production ML, please give it a star!
 
 Built by **[Pranshu Pardeshi](https://github.com/pranshupardeshi0626)** · [Live App](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/) · [Report a Bug](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/issues/new?template=bug_report.md) · [Request a Feature](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/issues/new?template=feature_request.md)
 

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 01_eda_risk_analytics.sql
--- Problem-Solving Fintech Risk & Fraud Exposure Analytics (ANSI SQL / SQLite)
+-- Payment Risk & Fraud Exposure Analytics (ANSI SQL / SQLite)
 -- Tables: transactions (raw payment events), identity (device/network telemetry)
 -- ============================================================================
 

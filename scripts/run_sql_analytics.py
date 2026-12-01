@@ -1,4 +1,4 @@
-"""Execute fintech problem-solving SQL analytics, feature engineering, and ROI audits.
+"""Execute payment-risk SQL analytics, feature engineering, and ROI audits.
 
 Usage:
     python scripts/run_sql_analytics.py
