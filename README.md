@@ -4,6 +4,7 @@
 ### Real-Time Payment Fraud Triage, Cost-Matrix Optimization & TreeSHAP Explainability
 
 [![Live App](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/)
+[![AWS EC2](https://img.shields.io/badge/AWS-EC2%20Dockerized-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](#4-deploy-via-docker-aws-ec2--ecs-fargate--cloud-run)
 [![CI](https://img.shields.io/github/actions/workflow/status/pranshupardeshi0626/IEEE-Fraud-Detection/ci.yml?style=for-the-badge&label=CI&logo=github)](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/actions)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Tests](https://img.shields.io/badge/Pytest-56%20Passing-2EA44F?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
@@ -38,7 +39,7 @@
 | **Recall@1% vs. Oracle Ceiling** | **19.5%** of **28.6%** max | Captures **~68% of the theoretical mathematical ceiling** under a 1% review budget |
 | **Fraud Dollars Saved @1%** | **31.4%** of total fraud $ | Prioritizes high-ticket chargebacks over low-value noise |
 | **Isotonic Calibration (ECE)** | **0.084 → 0.009** | Enables reliable expected-loss forecasting ($\text{Loss} = P(\text{Fraud}) \times \text{Amt}$) |
-| **Engineering & Quality** | **56 pytest tests + Docker + CI** | Cloud-ready container (`$PORT` aware) + live [Streamlit deployment](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/) |
+| **Engineering & Quality** | **56 pytest tests + Docker + CI** | Multi-stage non-root container deployed on **AWS EC2** + live [Streamlit Cloud](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/) |
 
 ---
 
@@ -170,7 +171,7 @@ A **3,000-transaction sample** (`5.07%` fraud rate) and synthetic fallback are b
 <summary><b>Click to expand full project layout</b></summary>
 
 ```text
-IEEE-Fraud_Detection/
+IEEE-Fraud-Detection/
 ├── app.py                         # FraudSentinel AI Streamlit multi-page console
 ├── Dockerfile                     # Multi-stage non-root cloud container ($PORT aware)
 ├── .dockerignore                  # Excludes secrets, raw data, caches & assets from image
@@ -222,7 +223,7 @@ IEEE-Fraud_Detection/
 ### 1. Clone & Install
 ```bash
 git clone https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection.git
-cd IEEE-Fraud_Detection
+cd IEEE-Fraud-Detection
 pip install -r requirements.txt
 ```
 
@@ -244,11 +245,32 @@ python scripts/batch_score.py --input data/processed/features.parquet --split te
 python -m pytest -v
 ```
 
-### 4. Deploy via Docker (Cloud Run / Render / Railway / ECS)
+### 4. Deploy via Docker (AWS EC2 / ECS Fargate / Cloud Run)
+The multi-stage non-root [Dockerfile](Dockerfile) (`python:3.11-slim`, `libgomp1`, `$PORT`-aware, built-in `/_stcore/health` check) runs on **AWS EC2** or any container cloud:
+
 ```bash
+# Build and run in production mode (verified on AWS EC2 Ubuntu)
 docker build -t fraudsentinel-ai .
+docker run -d --restart unless-stopped -p 8501:8501 --name fraudsentinel fraudsentinel-ai
+
+# Or bind dynamic $PORT (Cloud Run / Render / Railway / ECS)
 docker run -p 8080:8080 -e PORT=8080 --name fraudsentinel fraudsentinel-ai
 ```
+*(For AWS EC2, open inbound TCP port `8501` in your Security Group and access `http://<EC2-PUBLIC-IP>:8501`. For ECS Fargate, route an Application Load Balancer to port `8501` with health check `/_stcore/health`—ALB natively supports Streamlit WebSockets.)*
+
+<details>
+<summary><b>AWS SageMaker MLOps Extension Mapping</b></summary>
+
+| Repository Component | Managed AWS SageMaker Equivalent |
+|---|---|
+| `data/raw/` & `data/processed/` | **Amazon S3** feature & raw channels |
+| `scripts/run_pipeline.py` | **SageMaker Training Job** (`/opt/ml/model/`) |
+| `models/fraud_model.json` | **SageMaker Model Registry** |
+| `predict_proba` + `TreeSHAP` | **SageMaker Serverless Inference** (`invoke_endpoint`) |
+| `scripts/batch_score.py` | **SageMaker Batch Transform** |
+| `psi()` / `feature_psi_table()` | **SageMaker Model Monitor** |
+
+</details>
 
 ---
 
@@ -256,7 +278,7 @@ docker run -p 8080:8080 -e PORT=8080 --name fraudsentinel fraudsentinel-ai
 - **ML & Calibration:** Python 3.11+, LightGBM, scikit-learn (`ColumnTransformer`, `TimeSeriesSplit`, `IsotonicRegression`), pandas, NumPy, SciPy
 - **Explainability & Monitoring:** SHAP (`TreeExplainer`), Population Stability Index (PSI), Expected Calibration Error (ECE), Brier Score
 - **App & Visualization:** Streamlit, Plotly, Matplotlib, Seaborn
-- **MLOps & Quality:** pytest (56 tests), Docker (multi-stage non-root), GitHub Actions CI, YAML config
+- **Cloud, MLOps & Quality:** AWS EC2 (Dockerized), Streamlit Community Cloud, Docker (multi-stage non-root), pytest (56 tests), GitHub Actions CI, YAML config
 
 ---
 
