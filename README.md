@@ -7,7 +7,7 @@
 [![AWS EC2](https://img.shields.io/badge/AWS-EC2%20Dockerized-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](#4-deploy-via-docker-aws-ec2--ecs-fargate--cloud-run)
 [![CI](https://img.shields.io/github/actions/workflow/status/pranshupardeshi0626/IEEE-Fraud-Detection/ci.yml?style=for-the-badge&label=CI&logo=github)](https://github.com/pranshupardeshi0626/IEEE-Fraud-Detection/actions)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
-[![Tests](https://img.shields.io/badge/Pytest-56%20Passing-2EA44F?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/Pytest-59%20Passing-2EA44F?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 [![Docker](https://img.shields.io/badge/Docker-Cloud%20Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
@@ -39,7 +39,7 @@
 | **Recall@1% vs. Oracle Ceiling** | **19.5%** of **28.6%** max | Captures **~68% of the theoretical mathematical ceiling** under a 1% review budget |
 | **Fraud Dollars Saved @1%** | **31.4%** of total fraud $ | Prioritizes high-ticket chargebacks over low-value noise |
 | **Isotonic Calibration (ECE)** | **0.084 → 0.009** | Enables reliable expected-loss forecasting ($\text{Loss} = P(\text{Fraud}) \times \text{Amt}$) |
-| **Engineering & Quality** | **56 pytest tests + Docker + CI** | Multi-stage non-root container deployed on **AWS EC2** + live [Streamlit Cloud](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/) |
+| **Engineering & Quality** | **59 pytest tests + SQL + Docker + CI** | Multi-stage non-root container deployed on **AWS EC2** + live [Streamlit Cloud](https://ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.app/) |
 
 ---
 
@@ -54,7 +54,7 @@ Most public IEEE-CIS repositories stop at a single notebook using random K-fold 
 | **Operational Capacity** | Ignores analyst review limits | **Capacity-Constrained Evaluation** (`Precision@1%`, `Recall@1%`, `Dollars@1%`) |
 | **Probability Output** | Raw uncalibrated tree margins | **Isotonic Regression Calibrator** for dollar-accurate expected loss |
 | **Explainability** | Global feature importance plot only | **Real-Time Local TreeSHAP** + humanized analyst reason codes |
-| **Delivery** | `.ipynb` script only | **4-View Fintech Console**, **Batch CLI**, **Docker**, **CI**, & **56 Tests** |
+| **Delivery** | `.ipynb` script only | **4-View Fintech Console**, **SQL Analytics & Feature Layer**, **Batch CLI**, **Docker**, **CI**, & **59 Tests** |
 
 ---
 
@@ -136,6 +136,11 @@ flowchart LR
 3. **Financial Cost Objective (`configs/config.yaml`):**
    $$\text{Total Cost} = (\text{Reviewed} \times \$5) + (\text{False Declines} \times \$10) + (\text{Uncaught Fraud Dollars} \times 1.0)$$
 
+4. **Production SQL Analytics & Feature-Parity Layer (`sql/` & `scripts/run_sql_analytics.py`):**
+   - **Risk Exposure & MNAR SQL (`sql/01_eda_risk_analytics.sql`):** Multi-table `LEFT JOIN`s across transactions & device identity, share-of-fraud-dollars (`SUM() OVER ()`), rolling 7-day fraud rates, and velocity burst cohorts.
+   - **Zero-Leakage SQL Window Features (`sql/02_feature_engineering.sql`):** Computes `prior_count`, `seconds_since_prev`, and `prior_mean_amount` using causal `ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING` frames—verified by `tests/test_sql.py` to match the Python feature pipeline.
+   - **Top-1% Triage & ROI Audit (`sql/03_triage_audit_and_roi.sql`):** Joins model `scores` with ground truth to calculate Precision@1%, Recall@1%, and net dollar savings via `NTILE(100)`.
+
 ---
 
 ## 📊 Model Benchmarks & Verification
@@ -207,11 +212,16 @@ IEEE-Fraud-Detection/
 │   └── inference.py               # Single-transaction SHAP scorer & Batch CSV pipeline
 ├── scripts/
 │   ├── run_pipeline.py            # End-to-end CLI training, tuning, calibration & eval
-│   └── batch_score.py             # CLI batch scoring with top-N SHAP reason codes
+│   ├── batch_score.py             # CLI batch scoring with top-N SHAP reason codes
+│   └── run_sql_analytics.py       # SQLite warehouse runner for SQL analytics & ROI audits
+├── sql/
+│   ├── 01_eda_risk_analytics.sql  # Multi-table LEFT JOINs, MNAR, rolling 7d & velocity SQL
+│   ├── 02_feature_engineering.sql # Zero-leakage causal window-function SQL features
+│   └── 03_triage_audit_and_roi.sql# Top-1% queue NTILE & financial cost-savings audit
 ├── notebooks/                     # Step-by-step notebooks (01_data_understanding .. 07_explainability)
 ├── models/                        # Pre-trained LightGBM pipeline, calibrator & JSON metadata
 ├── reports/                       # Saved metrics.json and evaluation figures
-└── tests/                         # 56 unit & integration tests (synthetic fixtures)
+└── tests/                         # 59 unit, integration & SQL-parity tests
 ```
 
 </details>
@@ -233,15 +243,18 @@ Try the hosted app at **[ieee-frauddetection-ppb863jp6bquxhsqkazaoj.streamlit.ap
 streamlit run app.py
 ```
 
-### 3. Run Training Pipeline, Batch Scoring & Tests
+### 3. Run Training Pipeline, SQL Analytics, Batch Scoring & Tests
 ```bash
 # Fast smoke pipeline run (or omit --fast for full Kaggle CSVs in data/raw/)
 python scripts/run_pipeline.py --fast
 
+# Run SQL risk analytics, window-function features & top-1% ROI audit
+python scripts/run_sql_analytics.py
+
 # Score a batch and export top-3 SHAP reason codes per flagged transaction
 python scripts/batch_score.py --input data/processed/features.parquet --split test --reasons 3 --output scores.csv
 
-# Run all 56 unit & integration tests
+# Run all 59 unit, integration & SQL-parity tests
 python -m pytest -v
 ```
 
@@ -276,9 +289,10 @@ docker run -p 8080:8080 -e PORT=8080 --name fraudsentinel fraudsentinel-ai
 
 ## 🛠️ Tech Stack
 - **ML & Calibration:** Python 3.11+, LightGBM, scikit-learn (`ColumnTransformer`, `TimeSeriesSplit`, `IsotonicRegression`), pandas, NumPy, SciPy
+- **SQL & Analytics:** ANSI SQL / SQLite (multi-table `LEFT JOIN`s, CTEs, causal `OVER (ROWS BETWEEN ...)` window frames, `NTILE` ranking)
 - **Explainability & Monitoring:** SHAP (`TreeExplainer`), Population Stability Index (PSI), Expected Calibration Error (ECE), Brier Score
 - **App & Visualization:** Streamlit, Plotly, Matplotlib, Seaborn
-- **Cloud, MLOps & Quality:** AWS EC2 (Dockerized), Streamlit Community Cloud, Docker (multi-stage non-root), pytest (56 tests), GitHub Actions CI, YAML config
+- **Cloud, MLOps & Quality:** AWS EC2 (Dockerized), Streamlit Community Cloud, Docker (multi-stage non-root), pytest (59 tests), GitHub Actions CI, YAML config
 
 ---
 
